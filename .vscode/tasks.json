@@ -1,0 +1,18 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build and Run game",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"if (-not (Test-Path .\\build\\CMakeCache.txt)) { Write-Error \"Missing build configuration. Run: cmake -S . -B build -G \\\"Visual Studio 17 2022\\\" (or another installed generator).\"; exit 1 }; cmake --build build --config Release; if (Test-Path .\\build\\Release\\game.exe) { .\\build\\Release\\game.exe } elseif (Test-Path .\\build\\game.exe) { .\\build\\game.exe } else { Write-Error \"game.exe not found. Build likely failed or output path is different.\"; exit 1 }"
+			],
+			"group": "build"
+		}
+	]
+}
